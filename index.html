@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NEXUS STORE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{background:#050507;color:#F0EEF8;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+    ::-webkit-scrollbar{width:3px}
+    ::-webkit-scrollbar-track{background:#050507}
+    ::-webkit-scrollbar-thumb{background:#7B6EF6;border-radius:2px}
+    ::selection{background:rgba(123,110,246,0.3);color:#fff}
+    /* Custom cursor */
+    body{cursor:none}
+    #nx-cursor{position:fixed;width:10px;height:10px;background:#7B6EF6;border-radius:50%;pointer-events:none;z-index:99999;transition:transform 0.1s ease,width 0.2s,height 0.2s;mix-blend-mode:difference}
+    #nx-ring{position:fixed;width:32px;height:32px;border:1px solid rgba(123,110,246,0.45);border-radius:50%;pointer-events:none;z-index:99998;transition:all 0.18s ease}
+  </style>
+</head>
+<body>
+  <div id="nx-cursor"></div>
+  <div id="nx-ring"></div>
+  <div id="root"></div>
+  <script>
+    const c=document.getElementById('nx-cursor'),r=document.getElementById('nx-ring')
+    let mx=0,my=0,rx=0,ry=0
+    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;c.style.left=mx-5+'px';c.style.top=my-5+'px';r.style.left=mx-16+'px';r.style.top=my-16+'px'})
+    document.addEventListener('mousedown',()=>{c.style.transform='scale(2.5)';r.style.transform='scale(0.6)'})
+    document.addEventListener('mouseup',()=>{c.style.transform='scale(1)';r.style.transform='scale(1)'})
+    document.addEventListener('mouseover',e=>{if(e.target.closest('a,button,[role=button]')){c.style.width='20px';c.style.height='20px';r.style.borderColor='rgba(123,110,246,0.8)'}})
+    document.addEventListener('mouseout',e=>{if(e.target.closest('a,button,[role=button]')){c.style.width='10px';c.style.height='10px';r.style.borderColor='rgba(123,110,246,0.45)'}})
+  </script>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
